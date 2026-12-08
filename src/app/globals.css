@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #4f46e5;
+  --brand-soft: #eef2ff;
+  --ink: #1e293b;
+  --bg-from: #eaf4ff;
+  --bg-to: #fdf6ff;
+}
+
+html[data-calm="1"] {
+  --bg-from: #f4f1ea;
+  --bg-to: #f4f1ea;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg-from), var(--bg-to));
+  background-attachment: fixed;
+  font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 4px solid #818cf8;
+  outline-offset: 2px;
+}
+
+/* Sensor rejimi: yumşaq rənglər və animasiyasız */
+html[data-calm="1"] img,
+html[data-calm="1"] .tile-emoji {
+  filter: saturate(0.75);
+}
+
+html[data-calm="1"] *:not(.keep-motion),
+html[data-calm="1"] *:not(.keep-motion)::before,
+html[data-calm="1"] *:not(.keep-motion)::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion),
+  *:not(.keep-motion)::before,
+  *:not(.keep-motion)::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Böyük kartlar */
+html[data-large="1"] .tile-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  html[data-large="1"] .tile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  html[data-large="1"] .tile-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tile-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .tile-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .tile-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.anim-pop {
+  animation: pop 0.35s ease-out;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.anim-float {
+  animation: floaty 3.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.6);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+
+.anim-wiggle {
+  animation: wiggle 0.5s ease-in-out 2;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0.9;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: 0;
+  font-size: 1.8rem;
+  pointer-events: none;
+  z-index: 60;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes bubble-pop {
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.bubble-popped {
+  animation: bubble-pop 0.25s ease-out forwards;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
